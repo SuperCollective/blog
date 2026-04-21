@@ -1,0 +1,38 @@
+---
+title: "Exactly-once execution for LLM agents is harder than you think"
+description: "Why idempotency tokens alone aren't enough, and what durable execution gives you instead."
+date: "2026-04-10"
+category: "Architecture"
+tags: ["architecture", "durability", "idempotency"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v2"
+glyph: "Σ"
+featured: false
+---
+
+"Just use idempotency keys." It's the standard advice and it usually
+works — for payments, for simple API calls, for anything where the side
+effect is a single deterministic write. For LLM agents, it starts to
+creak.
+
+The problem is that an agent isn't a single side effect. It's a graph
+of them: a model call, a tool invocation, another model call conditioned
+on the tool response, maybe a message to a human. An idempotency key on
+the outermost call doesn't tell you whether the middle tool call
+actually ran, partially ran, or ran *twice* before you crashed.
+
+You can push the keys inward — one per node. Now you have to store them,
+invalidate them, and reason about what "same key, different input"
+means when the input contains an LLM response that could vary between
+calls.
+
+The durable execution shift is to stop thinking about idempotency at all
+and start thinking about the journal. Every step is written to an
+append-only log before it happens and after it completes. Replay reads
+the log; it doesn't re-contact services. The "exactly-once" property
+falls out of the fact that replays are *deterministic reads*, not
+re-executions.
+
+{/* TODO: expand — worked example with journal events, comparison table */}

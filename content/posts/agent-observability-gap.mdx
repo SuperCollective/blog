@@ -1,0 +1,43 @@
+---
+title: "The agent observability gap nobody is filling"
+description: "Traces aren't enough. Here's what production agent monitoring actually requires."
+date: "2026-03-14"
+category: "Product"
+tags: ["product", "observability", "monitoring"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v1"
+glyph: "α"
+featured: false
+---
+
+If you've tried to put an agent into production and then debug a bad
+run, you've hit the wall. Distributed tracing tools tell you what
+happened; they don't tell you *why*. You see a span for an LLM call,
+but you can't see the prompt, and even if you can, you can't re-execute
+it on your laptop with the same tools to see what would have happened
+differently.
+
+The gap is that agents don't fit the request/response shape tracing was
+designed for. An agent run is stateful, multi-step, branching, and
+often spans minutes or hours when there's a human in the loop. The
+semantic unit isn't a span — it's a run.
+
+What production agent monitoring actually needs:
+
+- **Run-shaped views.** Every dashboard anchored to `run_id`, not
+  trace_id. One run may encompass many traces.
+- **Full reproducibility.** You should be able to open a run in Studio
+  and re-execute it locally, bit-for-bit, from the journal. Without
+  this, "debug in prod" remains a synonym for "add logs, deploy, pray."
+- **Semantic events, not just metrics.** `guard.veto`, `route.failover`,
+  `provider.circuit_opened` — these are first-class events in a
+  production agent system and your observability layer needs to know
+  about them.
+
+Everything you see today in the agent monitoring space either under-indexes
+on run identity or over-indexes on LLM-specific metadata at the expense
+of the graph.
+
+{/* TODO: expand — competitor comparison, specific Studio dashboards */}

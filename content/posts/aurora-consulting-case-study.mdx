@@ -1,0 +1,34 @@
+---
+title: "How Aurora Consulting ships client agents in days"
+description: "A case study on going from POC to production with SuperCollective in under a week."
+date: "2026-03-28"
+category: "Case Study"
+tags: ["case-study", "customers"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v4"
+glyph: "◆"
+featured: false
+---
+
+Aurora Consulting builds bespoke agent systems for mid-market enterprise
+clients. Before SuperCollective, the typical path from "signed SOW" to
+"agent in production" was about six weeks — most of it spent on the
+plumbing: queueing, retries, observability, rollouts. The agent logic
+was, predictably, the short part.
+
+Today that same arc is under a week, for a median engagement.
+
+This isn't because their clients' problems got simpler. It's because
+the pieces Aurora used to build from scratch per engagement — durable
+execution, replay, model routing, telemetry — are now infrastructure.
+Aurora's engineers write the agent and let the runtime handle the rest.
+
+In this case study we'll walk through a representative engagement: a
+contract-review agent for a Fortune-500 legal team. We'll cover the
+architecture Aurora settled on, the three places durable execution paid
+for itself within the first week, and what Aurora's principal engineer
+would tell you if you're evaluating the same shift.
+
+{/* TODO: expand — real quotes, timelines, architecture diagram with permission */}

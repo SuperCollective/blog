@@ -1,0 +1,36 @@
+---
+title: "Why your agents work in staging and die in production"
+description: "The gap between a demo and a deployment is durable execution. Here's what that means, why it matters, and how SuperCollective closes the gap."
+date: "2026-04-15"
+category: "Engineering"
+tags: ["engineering", "durability", "production"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v1"
+glyph: "∞"
+featured: true
+---
+
+Every team building agents has felt this: the demo works. The staging run
+is beautiful. You record the screencast, you get the thumbs up, you push.
+And then it falls over — not dramatically, but steadily. Runs hang
+mid-stream. Retries duplicate work. A rate-limit on one dependency quietly
+poisons an entire queue.
+
+What's going on is rarely the agent's logic. It's the *execution model*.
+A happy-path loop that calls a model and emits a result works fine when
+nothing goes wrong. It's the seams — the crash, the network blip, the
+human pause for approval — where production diverges from staging.
+
+Durable execution is the name for treating those seams as a first-class
+concern. Every step is journaled to an append-only log. A crash becomes a
+resume point. A rate limit becomes a pause. A human approval becomes an
+event the run waits on. None of that requires the agent author to write
+"what if the process dies here" logic — it's infrastructure.
+
+In this post we'll walk through the three failure modes we see most
+often when teams move agents to prod, and what shape a runtime needs to
+have to make them non-events.
+
+{/* TODO: expand — concrete failure modes, journal architecture, side-by-side example */}

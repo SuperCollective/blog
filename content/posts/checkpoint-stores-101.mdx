@@ -1,0 +1,42 @@
+---
+title: "Checkpoint stores 101: what, why, and how we built ours"
+description: "A deep dive into the storage layer that makes agent pause-and-resume possible."
+date: "2026-03-07"
+category: "Engineering"
+tags: ["engineering", "storage", "checkpoint"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v6"
+glyph: "λ"
+featured: false
+---
+
+A checkpoint store is the boring-sounding infrastructure that makes the
+exciting-sounding features possible. Without one, there's no pause, no
+resume, no replay, no meaningful retry. With one, those features are
+essentially free.
+
+At its core a checkpoint store answers three questions:
+
+1. **What state was this run in at event N?** — so we can resume there.
+2. **What happened between event M and event N?** — so we can replay.
+3. **What events belong to run X?** — so we can export, delete, or audit.
+
+The naive implementation is "just use Postgres." That works up to a
+point. The challenges show up at the edges: large payloads (model
+responses can be tens of KB), append throughput (a busy agent emits
+hundreds of events per run), and hot-spot queries (the tail of every
+active run is constantly being scanned for `status in ('paused',
+'claimed')`).
+
+We settled on a hybrid: Postgres for the journal metadata and the
+durable index, with payload blobs spilled to object storage once they
+cross a size threshold. The read API papers over the split. The write
+path is a single transaction that writes metadata and stages the blob
+for async upload.
+
+In the rest of this post we'll walk through the schema, the partitioning
+strategy, and the three performance traps we hit during scale-up.
+
+{/* TODO: expand — schema, partitioning, migration story */}

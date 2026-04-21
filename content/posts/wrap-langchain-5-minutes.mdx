@@ -1,0 +1,46 @@
+---
+title: "Wrap your LangChain agent in 5 minutes"
+description: "A step-by-step guide to adding durable execution to your existing LangChain pipeline."
+date: "2026-03-21"
+category: "Tutorial"
+tags: ["tutorial", "langchain", "integration"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v5"
+glyph: "→"
+featured: false
+---
+
+If you've already built an agent in LangChain, you don't have to rewrite
+it to get durable execution. You wrap it.
+
+The adapter layer in SuperCollective takes a LangChain agent object and
+converts it into an `ExecutionPlan` the runtime can run. Your agent
+code stays identical. What you gain is the journal, replay, retry
+policy, model routing, and telemetry — all for free.
+
+Here's the whole thing:
+
+```python
+from langchain.agents import AgentExecutor
+from collectiveos_adapters.langchain import adapt
+from collectiveos_universal import run
+
+# Your existing LangChain agent, unchanged.
+my_agent: AgentExecutor = build_my_existing_agent()
+
+# Wrap + run.
+state, err = run(adapt(my_agent), input_data={"query": "..."})
+```
+
+That's it. The `adapt()` call doesn't modify your agent — it registers
+a plan that tells the runtime how to invoke it. On first call the
+runtime builds the plan, starts a journal, and invokes your agent. On
+subsequent calls with the same run_id, it replays from the journal.
+
+In the rest of this post we'll walk through the three most common
+LangChain patterns and how they translate — `AgentExecutor`,
+`RunnableSequence`, and custom tool chains.
+
+{/* TODO: expand — worked examples per pattern, pitfalls, debugging tips */}

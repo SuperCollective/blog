@@ -1,0 +1,41 @@
+---
+title: "The Event Journal pattern: an introduction"
+description: "How to replay any agent run from scratch using a deterministic event log."
+date: "2026-04-03"
+category: "Engineering"
+tags: ["engineering", "event-journal", "replay"]
+author:
+  name: "Sheetal Kumar"
+  role: "Co-founder & CEO"
+gradient: "v3"
+glyph: "↻"
+featured: false
+---
+
+Ask a long-tenured backend engineer what they'd change about their
+production system and "more logs" is never the answer. It's always
+"structured logs that are actually useful." The Event Journal pattern
+is what that looks like when you take it all the way.
+
+An event journal is a single, ordered, append-only log of typed events
+per run. Every node execution produces at least a `node.started` and a
+`node.finished`. LLM calls, tool calls, and guard decisions each get
+their own event types. The payloads are structured, not free-form — so
+you can query them, replay them, project them into materialized views.
+
+Once the journal exists, two things fall out almost for free:
+
+1. **Deterministic replay.** Given a run_id, you can rebuild the exact
+   state at any point by reading events forward from `seq=0`. No
+   external calls. This is what makes debugging a prod failure on your
+   laptop, from a journal export, actually work.
+
+2. **Projections.** Want a cost-per-tenant view? Write a projector that
+   reads cost-bearing events. Want a latency dashboard? Same pattern.
+   You don't need a separate analytics store — the journal is the
+   analytics store.
+
+The trap is treating the journal as just another log sink. It's not.
+It's the system of record for the run itself.
+
+{/* TODO: expand — event schema, replay semantics, projector examples */}

@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════════
+   Blog site — globals.css
+   Design tokens + primitives come from @supercollective/ui
+   (imported in layout.tsx before this file).
+
+   This file retains:
+   - Tailwind v4 theme mapping (so bg-accent, text-ink etc. work)
+   - Bridge that aliases --sc-* → unprefixed vars used by ported CSS
+   - Blog-only: .pulse-dot utility (ported from marketing)
+   ═══════════════════════════════════════════════════ */
+
+@import "tailwindcss";
+
+:root {
+  --cream: var(--sc-cream);
+  --cream-2: var(--sc-cream-2);
+  --cream-3: var(--sc-cream-3);
+  --paper: var(--sc-paper);
+  --paper-warm: var(--sc-paper-warm);
+  --ink: var(--sc-ink);
+  --ink-2: var(--sc-ink-2);
+  --text: var(--sc-text);
+  --text-dim: var(--sc-text-dim);
+  --text-muted: var(--sc-text-muted);
+  --line: var(--sc-line);
+  --line-strong: var(--sc-line-strong);
+  --accent: var(--sc-accent);
+  --accent-hover: var(--sc-accent-hover);
+  --accent-soft: var(--sc-accent-soft);
+  --accent-glow: var(--sc-accent-glow);
+  --accent-ink: var(--sc-accent-ink);
+  --success: var(--sc-success);
+  --warn: var(--sc-warn);
+  --info: var(--sc-info);
+  --shadow-sm: var(--sc-shadow-sm);
+  --shadow-md: var(--sc-shadow-md);
+  --shadow-lg: var(--sc-shadow-lg);
+  --shadow-xl: var(--sc-shadow-xl);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-cream-3: var(--cream-3);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-text-body: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-text-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-jetbrains-mono);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --breakpoint-md: 600px;
+  --breakpoint-lg: 900px;
+}
+
+/* ═══════════════════════════════════════════════════
+   BLOG-ONLY STYLES
+   ═══════════════════════════════════════════════════ */
+
+/* Pulse dot used in eyebrows (ported from marketing). */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 0.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Gradient tokens for post card art. */
+.bg-gradient-v1 { background: linear-gradient(to bottom right, #CC5500, #E89260); }
+.bg-gradient-v2 { background: linear-gradient(to bottom right, #1C5EA8, #4B8ED0); }
+.bg-gradient-v3 { background: linear-gradient(to bottom right, #2F7D5B, #5FB98D); }
+.bg-gradient-v4 { background: linear-gradient(to bottom right, #764BA2, #9F78C6); }
+.bg-gradient-v5 { background: linear-gradient(to bottom right, #B84A2E, #DC7357); }
+.bg-gradient-v6 { background: linear-gradient(to bottom right, #2E2822, #5A4E43); }
